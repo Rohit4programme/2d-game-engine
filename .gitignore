@@ -15,9 +15,16 @@ target/
 # Gradle & Build    #
 #####################
 .gradle/
-.gradle/**
+**/build/
+**/dist/
+
+# Keep gradle wrapper for reproducible builds
+!gradle/
+!gradle/wrapper/
 !gradle/wrapper/gradle-wrapper.jar
 !gradle/wrapper/gradle-wrapper.properties
+!gradlew
+!gradlew.bat
 
 # Maven
 pom.xml.tag
@@ -120,8 +127,6 @@ javafx-sdk/
 # Dependency Caches          #
 #############################
 .m2/
-.gradle/wrapper/
-gradle/wrapper/
 
 #####################
 # Custom Artifacts  #
@@ -158,6 +163,22 @@ nbproject/
 *.pem
 *.key
 id_rsa*
+
+####################
+# Database Files   #
+####################
+*.db
+*.sqlite
+*.sqlite3
+*.db3
+
+####################
+# Sensitive Data   #
+####################
+secrets.json
+config.properties
+*.secret
+credentials.txt
 id_dsa*
 
 # Credentials (NEVER COMMIT)

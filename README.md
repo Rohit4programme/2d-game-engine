@@ -23,7 +23,7 @@ A comprehensive 2D game engine with an integrated GUI editor, built in Java usin
 - ✅ Fully documented
 - ✅ Ready to use immediately
 
-**[View Complete Status Report](PROJECT_COMPLETION.md)** | **[Quick Start Guide](GETTING_STARTED.md)** | **[Changelog](CHANGELOG.md)** | **[Architecture](ARCHITECTURE.md)**
+**[Quick Start (30 seconds!)](QUICKSTART.md)** | **[Full Setup Guide](GETTING_STARTED.md)** | **[Changelog](CHANGELOG.md)** | **[Architecture](ARCHITECTURE.md)**
 
 ## Features
 

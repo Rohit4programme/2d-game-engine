@@ -1,0 +1,122 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+}
+
+group = 'com.gameengine'
+version = '1.0.0'
+description = '2D Game Engine with JavaFX Editor'
+
+application {
+    mainClass = 'com.gameengine.editor.swing.FullEditorPro'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+javafx {
+    version = '21'
+    modules = [
+        'javafx.controls',
+        'javafx.fxml',
+        'javafx.graphics',
+        'javafx.base',
+        'javafx.swing',
+        'javafx.media'
+    ]
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // JavaFX is handled by the plugin
+    
+    // JSON Serialization
+    implementation 'com.google.code.gson:gson:2.10.1'
+    
+    // Logging
+    implementation 'org.slf4j:slf4j-api:2.0.9'
+    implementation 'ch.qos.logback:logback-classic:1.4.11'
+    
+    // Testing frameworks
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.mockito:mockito-core:5.5.1'
+    
+    // Optional: Add javalin for potential REST API (commented out)
+    // implementation 'io.javalin:javalin:5.5.0'
+}
+
+tasks.register('buildJar', Jar) {
+    group = 'build'
+    description = 'Build executable JAR file'
+    manifest {
+        attributes(
+            'Main-Class': 'com.gameengine.editor.swing.FullEditorPro',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version
+        )
+    }
+    from sourceSets.main.output
+    dependsOn configurations.runtimeClasspath
+    from {
+        configurations.runtimeClasspath.findAll { it.name.endsWith 'jar' }.collect { zipTree(it) }
+    }
+}
+
+tasks.register('testAll') {
+    group = 'verification'
+    description = 'Run all tests'
+    dependsOn test
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.compilerArgs = ['-Xlint:all', '-Xlint:-processing', '-warnings']
+}
+
+test {
+    useJUnit()
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+    }
+}
+
+task runEditor {
+    group = 'application'
+    description = 'Run the game engine editor'
+    dependsOn 'run'
+}
+
+// Publish task for future Maven Central publishing
+tasks.register('prepareForPublish') {
+    group = 'publishing'
+    description = 'Prepare project for Maven Central publishing'
+    doLast {
+        println 'Project is ready for publishing'
+        println 'Group: ' + project.group
+        println 'Artifact: ' + project.name
+        println 'Version: ' + project.version
+    }
+}
+
+// Display project info
+tasks.register('projectInfo') {
+    group = 'help'
+    description = 'Display project information'
+    doLast {
+        println '====== Project Information ======'
+        println 'Name: ' + project.name
+        println 'Version: ' + project.version
+        println 'Group: ' + project.group
+        println 'Source Compatibility: ' + sourceCompatibility
+        println 'Target Compatibility: ' + targetCompatibility
+        println 'Main Class: ' + application.mainClass.get()
+        println '================================'
+    }
+}

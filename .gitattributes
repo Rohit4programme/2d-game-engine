@@ -1,0 +1,46 @@
+# Auto detect text files and normalize line endings to LF
+* text=auto
+
+# Java files
+*.java text eol=lf encoding=UTF-8
+
+# Gradle files
+*.gradle text eol=lf
+gradle.properties text eol=lf
+settings.gradle text eol=lf
+
+# Markdown
+*.md text eol=lf diff=markdown
+
+# JSON
+*.json text eol=lf
+*.jsonc text eol=lf
+
+# YAML
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# XML
+*.xml text eol=lf
+
+# Properties files
+*.properties text eol=lf
+
+# Shell scripts
+*.sh text eol=lf
+*.bat text eol=crlf
+
+# Binary files
+*.class binary
+*.jar binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.svg binary
+*.jmod binary
+
+# Git
+.gitignore text eol=lf
+.gitattributes text eol=lf

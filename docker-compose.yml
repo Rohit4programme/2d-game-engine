@@ -1,0 +1,26 @@
+# Docker Compose configuration for 2D Game Engine
+version: '3.8'
+
+services:
+  game-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: 2d-game-engine:latest
+    container_name: 2d-game-engine-dev
+    volumes:
+      - .:/2d-game-engine
+      - gradle-cache:/home/gradle/.gradle
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    environment:
+      - DISPLAY=$DISPLAY
+      - GRADLE_USER_HOME=/home/gradle/.gradle
+    working_dir: /2d-game-engine
+    tty: true
+    stdin_open: true
+    # Uncomment to run the editor with X11 forwarding
+    # command: ./gradlew run
+
+volumes:
+  gradle-cache:
+    driver: local

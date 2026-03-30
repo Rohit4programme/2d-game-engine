@@ -1,0 +1,114 @@
+{
+  "id": "default-scene-001",
+  "name": "Default Scene",
+  "gameObjects": [
+    {
+      "id": "player-001",
+      "name": "Player",
+      "active": true,
+      "components": [
+        {
+          "type": "Transform",
+          "x": 100.0,
+          "y": 100.0,
+          "rotation": 0.0,
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "z": 0.0
+        },
+        {
+          "type": "SpriteRenderer",
+          "sprite": "player.png",
+          "tintColor": "#ffffff",
+          "opacity": 1.0,
+          "flipX": false,
+          "flipY": false
+        },
+        {
+          "type": "BoxCollider2D",
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "width": 64.0,
+          "height": 64.0,
+          "isTrigger": false
+        },
+        {
+          "type": "Rigidbody2D",
+          "velocityX": 0.0,
+          "velocityY": 0.0,
+          "mass": 1.0,
+          "drag": 0.1,
+          "gravityScale": 1.0,
+          "useGravity": true,
+          "isKinematic": false
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "enemy-001",
+      "name": "Enemy",
+      "active": true,
+      "components": [
+        {
+          "type": "Transform",
+          "x": 400.0,
+          "y": 100.0,
+          "rotation": 0.0,
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "z": 0.0
+        },
+        {
+          "type": "SpriteRenderer",
+          "sprite": "enemy.png",
+          "tintColor": "#ff0000",
+          "opacity": 1.0,
+          "flipX": false,
+          "flipY": false
+        },
+        {
+          "type": "CircleCollider2D",
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "radius": 32.0,
+          "isTrigger": false
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "ground-001",
+      "name": "Ground",
+      "active": true,
+      "components": [
+        {
+          "type": "Transform",
+          "x": 0.0,
+          "y": 500.0,
+          "rotation": 0.0,
+          "scaleX": 10.0,
+          "scaleY": 1.0,
+          "z": -1.0
+        },
+        {
+          "type": "SpriteRenderer",
+          "sprite": "ground.png",
+          "tintColor": "#8b7355",
+          "opacity": 1.0,
+          "flipX": false,
+          "flipY": false
+        },
+        {
+          "type": "BoxCollider2D",
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "width": 64.0,
+          "height": 64.0,
+          "isTrigger": false
+        }
+      ],
+      "children": []
+    }
+  ]
+}

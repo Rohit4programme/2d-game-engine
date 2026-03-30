@@ -1,0 +1,84 @@
+# Build & Dependencies
+.gradle/
+build/
+dist/
+out/
+*.class
+target/
+*.jar
+*.war
+*.zip
+*.tar.gz
+
+# Gradle wrapper (can be included for reproducible builds, uncomment to include)
+# gradle/
+# gradlew
+# gradlew.bat
+
+# IDE & Editor
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+*.eclipse
+.classpath
+.project
+.settings/
+*.sublime-project
+*.sublime-workspace
+.eclipse/
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor temporary files
+*.swp
+*.swo
+*~
+*.bak
+*.tmp
+
+# Logs
+*.log
+logs/
+log.txt
+
+# IntelliJ
+*.iml
+.idea/
+out/
+
+# JavaFX
+*.fxml.bak
+
+# OS Temp
+*.pid
+*.pid.lock
+
+# Environment files (if using .env)
+.env
+.env.local
+.env.*.local
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Large asset files (uncomment if needed)
+# *.exe
+# *.dmg
+# *.app

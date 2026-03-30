@@ -1,0 +1,46 @@
+name: Build & Test
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        java-version: ['17', '21']
+
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Java
+      uses: actions/setup-java@v3
+      with:
+        java-version: ${{ matrix.java-version }}
+        distribution: 'temurin'
+        cache: gradle
+    
+    - name: Build with Gradle (Unix)
+      if: runner.os != 'Windows'
+      run: ./gradlew build
+    
+    - name: Build with Gradle (Windows)
+      if: runner.os == 'Windows'
+      run: .\gradlew.bat build
+    
+    - name: Run tests
+      if: runner.os == 'Linux'
+      run: ./gradlew test
+      continue-on-error: true
+    
+    - name: Upload build artifacts
+      if: success()
+      uses: actions/upload-artifact@v3
+      with:
+        name: build-${{ matrix.os }}-java${{ matrix.java-version }}
+        path: build/libs/
+        retention-days: 5

@@ -1,74 +1,25 @@
-# Build & Dependencies
-.gradle/
+################################
+# Build & Compilation Artifacts #
+################################
 build/
 dist/
 out/
 *.class
-target/
 *.jar
 *.war
 *.zip
 *.tar.gz
+target/
 
-# Gradle wrapper (can be included for reproducible builds, uncomment to include)
-# gradle/
-# gradlew
-# gradlew.bat
-
-# IDE & Editor
-.idea/
-.vscode/
-*.iml
-*.iws
-*.ipr
-*.eclipse
-.classpath
-.project
-.settings/
-*.sublime-project
-*.sublime-workspace
-.eclipse/
-
-# OS Files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-
-# Editor temporary files
-*.swp
-*.swo
-*~
-*.bak
-*.tmp
-
-# Logs
-*.log
-logs/
-log.txt
-
-# IntelliJ
-*.iml
-.idea/
-out/
-
-# JavaFX
-*.fxml.bak
-
-# OS Temp
-*.pid
-*.pid.lock
-
-# Environment files (if using .env)
-.env
-.env.local
-.env.*.local
+#####################
+# Gradle & Build    #
+#####################
+.gradle/
+.gradle/**
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
 
 # Maven
-target/
 pom.xml.tag
 pom.xml.releaseBackup
 pom.xml.versionsBackup
@@ -78,7 +29,137 @@ dependency-reduced-pom.xml
 .mvn/timing.properties
 .mvn/wrapper/maven-wrapper.jar
 
-# Large asset files (uncomment if needed)
-# *.exe
-# *.dmg
-# *.app
+##################################
+# IDE - IntelliJ / Android Studio #
+##################################
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.gradle
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/compiler.xml
+
+####################
+# IDE - VSCode     #
+####################
+.vscode/
+.vscode/settings.json
+launch.json
+*.code-workspace
+
+####################
+# IDE - Eclipse    #
+####################
+.classpath
+.project
+.settings/
+.eclipse/
+*.eclipse
+
+####################
+# Editor Files     #
+####################
+*.sublime-project
+*.sublime-workspace
+.swp
+*.swo
+*~
+*.bak
+*.tmp
+
+###############
+# OS Specific #
+###############
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+##############
+# Log Files  #
+##############
+*.log
+logs/
+*.log.*
+debug.log
+
+##################
+# Temp & Cache  #
+##################
+*.pid
+*.pid.lock
+.cache/
+.temp/
+.tmp/
+
+######################
+# Environment Files  #
+######################
+.env
+.env.local
+.env.*.local
+.env.production.local
+
+#####################
+# JavaFX Libraries  #  <-- DO NOT COMMIT THESE
+#####################
+javafx-lib/
+javafx-sdk/
+*.jmod
+.jdk/
+
+#############################
+# Dependency Caches          #
+#############################
+.m2/
+.gradle/wrapper/
+gradle/wrapper/
+
+#####################
+# Custom Artifacts  #
+#####################
+*.orig
+*.rej
+*.bk
+
+########################
+# Test & Coverage      #
+########################
+coverage/
+*.coverage
+.coverage/
+htmlcov/
+target/site/
+
+#####################
+# Documentation    #
+#####################
+docs/build/
+site/
+
+#####################
+# IDE-Generated     #
+#####################
+*.swp
+.netbeans/
+nbproject/
+.nb-gradle/
+.sass-cache/
+
+# SSH Keys (NEVER COMMIT)
+*.pem
+*.key
+id_rsa*
+id_dsa*
+
+# Credentials (NEVER COMMIT)
+credentials.json
+secrets.json
